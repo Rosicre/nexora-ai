@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Nexora IA | Gestão empresarial inteligente",
+  title: "Nexora IA | Auditoria inteligente de compras",
   description:
-    "Nexora IA: plataforma inteligente de gestão empresarial com agentes de IA, automação e análise de dados.",
+    "Encontre variações de preço, divergências entre pedidos e notas fiscais e oportunidades de negociação. Inteligência de compras com evidências e decisão sempre sua.",
 };
 
 export default function RootLayout({ children }) {
