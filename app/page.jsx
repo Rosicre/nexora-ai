@@ -1,139 +1,133 @@
-"use client";
+'use client'
 
-import { useState } from "react";
+import { useState } from 'react'
 
 const navigation = [
   {
-    section: "DADOS",
+    section: 'DADOS',
     items: [
-      ["▦", "Painel", "painel"],
-      ["⌁", "Análises", "analises"],
-      ["▤", "Resumo de compras", "resumo"],
-      ["↻", "Sincronização", "sincronizacao"],
-      ["◉", "Orçamento", "orcamento"],
-      ["▥", "Relatórios", "relatorios"],
-      ["％", "Custos de produtos", "custos"],
+      ['▦', 'Painel', 'painel'],
+      ['⌁', 'Análises', 'analises'],
+      ['▤', 'Resumo de compras', 'resumo'],
+      ['↻', 'Sincronização', 'sincronizacao'],
+      ['◉', 'Orçamento', 'orcamento'],
+      ['▥', 'Relatórios', 'relatorios'],
+      ['％', 'Custos de produtos', 'custos'],
     ],
   },
   {
-    section: "AUDITORIA DE NOTAS",
+    section: 'AUDITORIA DE NOTAS',
     items: [
-      ["⌕", "Buscar notas", "buscar"],
-      ["▧", "Notas fiscais", "notas"],
-      ["⇄", "Conciliação", "conciliacao"],
-      ["⌁", "Monitor de divergências", "divergencias"],
-      ["↥", "Importar documentos", "importar"],
+      ['⌕', 'Buscar notas', 'buscar'],
+      ['▧', 'Notas fiscais', 'notas'],
+      ['⇄', 'Conciliação', 'conciliacao'],
+      ['⌁', 'Monitor de divergências', 'divergencias'],
+      ['↥', 'Importar documentos', 'importar'],
     ],
   },
-];
+]
 
 const priceItems = [
   {
-    product: "Tomate italiano",
-    supplier: "Hortifruti Sol",
-    change: "+12,0%",
-    impact: "− R$ 255",
-    direction: "up",
+    product: 'Tomate italiano',
+    supplier: 'Hortifruti Sol',
+    change: '+12,0%',
+    impact: '− R$ 255',
+    direction: 'up',
   },
   {
-    product: "Azeite extra virgem",
-    supplier: "Empório do Chef",
-    change: "+8,4%",
-    impact: "− R$ 148",
-    direction: "up",
+    product: 'Azeite extra virgem',
+    supplier: 'Empório do Chef',
+    change: '+8,4%',
+    impact: '− R$ 148',
+    direction: 'up',
   },
   {
-    product: "Cebola amarela",
-    supplier: "Hortifruti Sol",
-    change: "+6,2%",
-    impact: "− R$ 37",
-    direction: "up",
+    product: 'Cebola amarela',
+    supplier: 'Hortifruti Sol',
+    change: '+6,2%',
+    impact: '− R$ 37',
+    direction: 'up',
   },
   {
-    product: "Queijo muçarela",
-    supplier: "Laticínios Vale",
-    change: "−4,1%",
-    impact: "+ R$ 62",
-    direction: "down",
+    product: 'Queijo muçarela',
+    supplier: 'Laticínios Vale',
+    change: '−4,1%',
+    impact: '+ R$ 62',
+    direction: 'down',
   },
   {
-    product: "Ovos brancos (dúzia)",
-    supplier: "Granja Primavera",
-    change: "−9,8%",
-    impact: "+ R$ 33",
-    direction: "down",
+    product: 'Ovos brancos (dúzia)',
+    supplier: 'Granja Primavera',
+    change: '−9,8%',
+    impact: '+ R$ 33',
+    direction: 'down',
   },
   {
-    product: "Óleo de soja (900 ml)",
-    supplier: "Distribuidora Central",
-    change: "−3,6%",
-    impact: "+ R$ 56",
-    direction: "down",
+    product: 'Óleo de soja (900 ml)',
+    supplier: 'Distribuidora Central',
+    change: '−3,6%',
+    impact: '+ R$ 56',
+    direction: 'down',
   },
-];
+]
 
 const spendItems = [
   {
-    name: "Hortifruti",
-    amount: "R$ 8.488",
-    share: "41%",
-    change: "−18%",
-    color: "orange",
-    width: "85%",
+    name: 'Hortifruti',
+    amount: 'R$ 8.488',
+    share: '41%',
+    change: '−18%',
+    color: 'orange',
+    width: '85%',
   },
   {
-    name: "Carnes e aves",
-    amount: "R$ 6.932",
-    share: "33%",
-    change: "−12%",
-    color: "green",
-    width: "69%",
+    name: 'Carnes e aves',
+    amount: 'R$ 6.932',
+    share: '33%',
+    change: '−12%',
+    color: 'green',
+    width: '69%',
   },
   {
-    name: "Laticínios",
-    amount: "R$ 2.294",
-    share: "11%",
-    change: "+4%",
-    color: "blue",
-    width: "41%",
+    name: 'Laticínios',
+    amount: 'R$ 2.294',
+    share: '11%',
+    change: '+4%',
+    color: 'blue',
+    width: '41%',
   },
   {
-    name: "Mercearia",
-    amount: "R$ 1.665",
-    share: "8%",
-    change: "−8%",
-    color: "purple",
-    width: "32%",
+    name: 'Mercearia',
+    amount: 'R$ 1.665',
+    share: '8%',
+    change: '−8%',
+    color: 'purple',
+    width: '32%',
   },
   {
-    name: "Bebidas",
-    amount: "R$ 817",
-    share: "4%",
-    change: "−3%",
-    color: "pink",
-    width: "20%",
+    name: 'Bebidas',
+    amount: 'R$ 817',
+    share: '4%',
+    change: '−3%',
+    color: 'pink',
+    width: '20%',
   },
-];
+]
 
-function Icon({ children, className = "" }) {
+function Icon({ children, className = '' }) {
   return (
     <span className={`icon ${className}`} aria-hidden="true">
       {children}
     </span>
-  );
+  )
 }
 
 function Sidebar({ active, onNavigate, open, onClose }) {
   return (
     <>
-      {open && (
-        <button
-          className="sidebar-scrim"
-          aria-label="Fechar menu"
-          onClick={onClose}
-        />
-      )}
-      <aside className={`sidebar ${open ? "sidebar-open" : ""}`}>
+      {open && <button className="sidebar-scrim" aria-label="Fechar menu" onClick={onClose} />}
+      <aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
         <a className="sidebar-brand" href="#inicio">
           <span className="nexora-mark">n</span>
           <span>
@@ -154,15 +148,15 @@ function Sidebar({ active, onNavigate, open, onClose }) {
             {group.items.map(([icon, label, id]) => (
               <button
                 key={id}
-                className={`nav-item ${active === id ? "active" : ""}`}
+                className={`nav-item ${active === id ? 'active' : ''}`}
                 onClick={() => {
-                  onNavigate(id);
-                  onClose();
+                  onNavigate(id)
+                  onClose()
                 }}
               >
                 <Icon>{icon}</Icon>
                 <span>{label}</span>
-                {id === "divergencias" && <b className="nav-count">7</b>}
+                {id === 'divergencias' && <b className="nav-count">7</b>}
               </button>
             ))}
           </div>
@@ -187,28 +181,25 @@ function Sidebar({ active, onNavigate, open, onClose }) {
         </div>
       </aside>
     </>
-  );
+  )
 }
 
 function InvoiceCard() {
   const statuses = [
-    ["processing", "Em processamento", "1", "◌"],
-    ["rejected", "Rejeitadas", "5", "⊘"],
-    ["exception", "Com divergências", "31", "△"],
-    ["pending", "Aguardando aprovação", "0", "◷"],
-    ["mapping", "Itens sem correspondência", "1", "⇄"],
-  ];
+    ['processing', 'Em processamento', '1', '◌'],
+    ['rejected', 'Rejeitadas', '5', '⊘'],
+    ['exception', 'Com divergências', '31', '△'],
+    ['pending', 'Aguardando aprovação', '0', '◷'],
+    ['mapping', 'Itens sem correspondência', '1', '⇄'],
+  ]
   return (
     <section className="panel invoice-panel">
       <div className="panel-heading">
         <div>
           <span className="panel-eyebrow">DOCUMENTOS</span>
           <h2>
-            Notas fiscais{" "}
-            <button
-              className="info-button"
-              title="Status dos documentos recebidos"
-            >
+            Notas fiscais{' '}
+            <button className="info-button" title="Status dos documentos recebidos">
               i
             </button>
           </h2>
@@ -247,7 +238,7 @@ function InvoiceCard() {
         Abrir central de notas <span>→</span>
       </button>
     </section>
-  );
+  )
 }
 
 function PriceCard() {
@@ -257,11 +248,8 @@ function PriceCard() {
         <div>
           <span className="panel-eyebrow">INTELIGÊNCIA DE PREÇOS</span>
           <h2>
-            Acompanhamento de preços{" "}
-            <button
-              className="info-button"
-              title="Variação média de preços e impacto estimado"
-            >
+            Acompanhamento de preços{' '}
+            <button className="info-button" title="Variação média de preços e impacto estimado">
               i
             </button>
           </h2>
@@ -283,7 +271,7 @@ function PriceCard() {
               <small>{item.supplier}</small>
             </div>
             <span className={`change-pill ${item.direction}`}>
-              {item.direction === "up" ? "▲" : "▼"} {item.change}
+              {item.direction === 'up' ? '▲' : '▼'} {item.change}
             </span>
             <span className={`impact ${item.direction}`}>{item.impact}</span>
           </div>
@@ -291,15 +279,15 @@ function PriceCard() {
       </div>
       <div className="price-footer">
         <span>
-          <i className="legend-dot increase" /> Preço em alta{" "}
-          <i className="legend-dot decrease" /> Preço em queda
+          <i className="legend-dot increase" /> Preço em alta <i className="legend-dot decrease" />{' '}
+          Preço em queda
         </span>
         <button className="panel-link">
           Ver histórico <span>→</span>
         </button>
       </div>
     </section>
-  );
+  )
 }
 
 function SpendCard() {
@@ -309,11 +297,8 @@ function SpendCard() {
         <div>
           <span className="panel-eyebrow">VISÃO FINANCEIRA</span>
           <h2>
-            Gastos{" "}
-            <button
-              className="info-button"
-              title="Gastos registrados no período"
-            >
+            Gastos{' '}
+            <button className="info-button" title="Gastos registrados no período">
               i
             </button>
           </h2>
@@ -363,11 +348,7 @@ function SpendCard() {
             </span>
             <b>{item.amount}</b>
             <span>{item.share}</span>
-            <span
-              className={`spend-change ${
-                item.change.startsWith("−") ? "saving" : "rise"
-              }`}
-            >
+            <span className={`spend-change ${item.change.startsWith('−') ? 'saving' : 'rise'}`}>
               {item.change}
             </span>
           </div>
@@ -377,7 +358,7 @@ function SpendCard() {
         Análise por categoria <span>→</span>
       </button>
     </section>
-  );
+  )
 }
 
 function InsightBanner() {
@@ -392,26 +373,24 @@ function InsightBanner() {
           Há uma oportunidade de economia de até <em>R$ 740</em> neste período.
         </strong>
         <small>
-          Reunindo as compras de hortifruti em uma negociação, com base nos
-          preços e volumes registrados.
+          Reunindo as compras de hortifruti em uma negociação, com base nos preços e volumes
+          registrados.
         </small>
       </div>
       <button>
         Ver evidências <span>→</span>
       </button>
     </section>
-  );
+  )
 }
 
 export default function Home() {
-  const [active, setActive] = useState("painel");
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [period, setPeriod] = useState("Últimas 4 semanas");
-  const [location, setLocation] = useState("Restaurante Dom Marv");
+  const [active, setActive] = useState('painel')
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [period, setPeriod] = useState('Últimas 4 semanas')
+  const [location, setLocation] = useState('Restaurante Dom Marv')
   const activeLabel =
-    navigation
-      .flatMap((group) => group.items)
-      .find((item) => item[2] === active)?.[1] || "Painel";
+    navigation.flatMap((group) => group.items).find((item) => item[2] === active)?.[1] || 'Painel'
 
   return (
     <main className="app-shell" id="inicio">
@@ -442,16 +421,10 @@ export default function Home() {
             <button className="icon-button" aria-label="Ajuda">
               ?
             </button>
-            <button
-              className="icon-button notification-button"
-              aria-label="Notificações"
-            >
+            <button className="icon-button notification-button" aria-label="Notificações">
               ♧<i />
             </button>
-            <button
-              className="top-avatar"
-              aria-label="Perfil de Rosicre Ferreira"
-            >
+            <button className="top-avatar" aria-label="Perfil de Rosicre Ferreira">
               DM
             </button>
           </div>
@@ -470,11 +443,8 @@ export default function Home() {
               </p>
             </div>
             <div className="updated-at">
-              <span className="updated-dot" /> Dados atualizados hoje, às 08:42{" "}
-              <button
-                className="info-button"
-                title="Dados ilustrativos para demonstração"
-              >
+              <span className="updated-dot" /> Dados atualizados hoje, às 08:42{' '}
+              <button className="info-button" title="Dados ilustrativos para demonstração">
                 i
               </button>
             </div>
@@ -527,8 +497,8 @@ export default function Home() {
             </button>
           </div>
           <div className="demo-disclaimer">
-            <span>i</span> Os valores e fornecedores exibidos são ilustrativos e
-            servem apenas para demonstrar o painel.
+            <span>i</span> Os valores e fornecedores exibidos são ilustrativos e servem apenas para
+            demonstrar o painel.
           </div>
           <div className="dashboard-grid">
             <InvoiceCard />
@@ -538,13 +508,11 @@ export default function Home() {
           <InsightBanner />
           <footer className="dashboard-footer">
             <span>© 2026 Nexora IA</span>
-            <span>
-              Inteligência de compras com evidências. A decisão é sempre sua.
-            </span>
+            <span>Inteligência de compras com evidências. A decisão é sempre sua.</span>
             <button>Central de ajuda ↗</button>
           </footer>
         </div>
       </div>
     </main>
-  );
+  )
 }
