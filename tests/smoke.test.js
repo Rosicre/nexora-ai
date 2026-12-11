@@ -4,10 +4,27 @@ import { createServer } from 'node:net'
 import { once } from 'node:events'
 import { setTimeout as delay } from 'node:timers/promises'
 import { join } from 'node:path'
+import { readFileSync } from 'node:fs'
 
 const host = '127.0.0.1'
 let serverProcess
 let baseUrl
+
+function readDevelopmentEnv() {
+  try {
+    return Object.fromEntries(
+      readFileSync(join(process.cwd(), '.env.development'), 'utf8')
+        .split(/\r?\n/)
+        .filter((line) => /^[A-Za-z_][A-Za-z0-9_]*=/.test(line))
+        .map((line) => {
+          const separator = line.indexOf('=')
+          return [line.slice(0, separator), line.slice(separator + 1)]
+        }),
+    )
+  } catch {
+    return {}
+  }
+}
 
 async function findAvailablePort() {
   const server = createServer()
@@ -33,7 +50,7 @@ beforeAll(async () => {
       '--port',
       String(port),
     ],
-    { stdio: 'ignore' },
+    { stdio: 'ignore', env: { ...readDevelopmentEnv(), ...process.env } },
   )
 
   const timeout = Date.now() + 30_000
@@ -76,5 +93,26 @@ describe('smoke test de produção', () => {
     const response = await fetch(`${baseUrl}/endereco-que-nao-existe`)
 
     expect(response.status).toBe(404)
+  })
+
+  it('consulta o PostgreSQL real na rota de status', async () => {
+    const response = await fetch(`${baseUrl}/api/v1/status`)
+    const status = await response.json()
+
+    expect(response.status).toBe(200)
+    expect(Number.isNaN(Date.parse(status.currentTime))).toBe(false)
+    expect(status.version).toBe('19.0')
+    expect(status.maxConnections).toBeGreaterThan(0)
+    expect(status.openConnections).toBeGreaterThanOrEqual(1)
+  })
+
+  it('acessa a rota de contagem do TabNews pelo servidor real', async () => {
+    const response = await fetch(`${baseUrl}/api/tabnews-count`)
+    const body = await response.json()
+
+    const hasExpectedSuccess = response.status === 200 && Number.isFinite(body.total)
+    const hasExpectedError = response.status === 502 && Boolean(body.error)
+
+    expect(hasExpectedSuccess || hasExpectedError).toBe(true)
   })
 })

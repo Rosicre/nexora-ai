@@ -15,3 +15,9 @@ O Nexora IA é um auditor inteligente de compras. A plataforma trabalha junto ao
 - Aplicação web construída com Next.js e React.
 - Interface e conteúdo voltados ao português do Brasil.
 - Manter a interface responsiva para desktop e dispositivos móveis.
+
+## Testes E2E
+
+- Toda rota deve ter ao menos um teste E2E que a acesse por HTTP através do servidor real.
+- Rotas que consultam persistência devem ser testadas com o banco real em Docker, sem mocks do servidor ou do banco.
+- Os testes E2E devem rodar em `npm test`; o CI deve fornecer serviços reais necessários, incluindo PostgreSQL quando usado pela rota.

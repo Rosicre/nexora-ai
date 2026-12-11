@@ -42,6 +42,23 @@ jobs:
   test:
     name: Vitest
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://nexora:nexora-ci@127.0.0.1:5432/nexora
+
+    services:
+      postgres:
+        image: postgres:19.0-alpine3.25
+        env:
+          POSTGRES_DB: nexora
+          POSTGRES_USER: nexora
+          POSTGRES_PASSWORD: nexora-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nexora -d nexora"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - uses: actions/checkout@v7
