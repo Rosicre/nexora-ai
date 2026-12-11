@@ -40,7 +40,7 @@ jobs:
       - run: npm run format:check
 
   test:
-    name: Testes de produção
+    name: Vitest
     runs-on: ubuntu-latest
 
     steps:
