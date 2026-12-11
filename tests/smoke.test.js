@@ -115,6 +115,4 @@ describe('smoke test de produção', () => {
 
     expect(hasExpectedSuccess || hasExpectedError).toBe(true)
   })
-
-  it('teste incompleto de propósito sem expect', () => {})
 })

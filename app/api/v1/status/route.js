@@ -12,7 +12,7 @@ export async function GET() {
     const { rows } = await pool.query(`
       SELECT
         CURRENT_TIMESTAMP AS "currentTime",
-        '18.0' AS version,
+        current_setting('server_version') AS version,
         current_setting('max_connections')::int AS "maxConnections",
         (
           SELECT COUNT(*)::int
