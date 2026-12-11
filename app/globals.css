@@ -1685,3 +1685,13 @@ button {
     font-size: 7px;
   }
 }
+.construction-banner {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid #f2d19a;
+  border-radius: 10px;
+  background: #fff8e9;
+  color: #80530b;
+  font-size: 14px;
+  font-weight: 700;
+}

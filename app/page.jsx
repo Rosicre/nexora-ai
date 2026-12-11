@@ -430,6 +430,7 @@ export default function Home() {
           </div>
         </header>
         <div className="page-content">
+          <p className="construction-banner">Em Construção</p>
           <div className="welcome-row">
             <div>
               <div className="breadcrumb">
